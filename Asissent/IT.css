@@ -1,0 +1,346 @@
+  /* إعداد الخط العام والاتجاه */
+  body {
+    font-family: "Cairo", sans-serif;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    background-color: #f9faf9;
+    color: #222;
+    line-height: 1.8;
+  }
+
+  /* =======================
+    الرأس (Header)
+  ======================= */
+  .header {
+    color: #fff;
+    padding: 20px 0;
+    box-shadow: 0 2px 6px rgba(30,144,255, 0.2);
+
+    /* تدرج متحرك */
+    background: linear-gradient(270deg, #0f2235, #537081, #243d5731);
+    background-size: 600% 600%;
+    animation: gradientAnimation 10s ease infinite;
+  }
+
+  /* حركة التدرج */
+  @keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .header-inner .logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+  }
+
+  .header-text h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .header-text p {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.9;
+  }
+
+  /* شريط التنقل */
+  .nav-bar {
+    background: linear-gradient(270deg, #0f2235, #537081, #243d5731);
+    background-size: 600% 600%;
+    animation: gradientNav 10s ease infinite;
+  }
+
+  /* حركة التدرج */
+  @keyframes gradientNav {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* بقية التنسيقات كما هي */
+  .nav-bar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-bar li {
+    margin: 10px 15px;
+  }
+
+  .nav-bar a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s;
+    padding: 6px 10px;
+  }
+
+  .nav-bar a:hover {
+    background-color: #fff;
+    color: #6584a3;
+    border-radius: 5px;
+  }
+
+  /* =======================
+    قسم البانر (Hero)
+  ======================= */
+  .hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(30, 143, 255, 0.274)),
+                url('https://mhru.edu.ye/wp-content/uploads/2023/05/slider_image_jpglVlEoB.jpg') center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+  }
+
+  .hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    background-color: #6584a3;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background-color: #1C6EA4;
+    color: #fff;
+    border: 2px solid #fff;
+  }
+
+  /* =======================
+    الأقسام العامة
+  ======================= */
+  .section {
+    padding: 80px 10%;
+    text-align: center;
+  }
+
+  .section h2 {
+    color: #6584a3;
+    font-size: 30px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .section h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 3px;
+    background-color: #6584a3;
+    margin: 10px auto;
+    border-radius: 3px;
+  }
+
+  .section p {
+    font-size: 17px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* =======================
+    الخطة الدراسية
+  ======================= */
+  .study-plan {
+    background-color: #E6F2FF;
+  }
+
+  .plan-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background-color: #fff;
+    border: 1px solid #e2e2e2;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .card h3 {
+    color: #6584a3;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    color: #444;
+  }
+
+  .card button {
+    background-color: #6584a3;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+  }
+
+  .card button:hover {
+    background-color: #1C6EA4;
+  }
+
+  /* =======================
+    اختيار المستوى
+  ======================= */
+  .level-selection select,
+  .level-selection button {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin: 10px;
+    outline: none;
+  }
+
+  .level-selection button {
+    background-color: #6584a3;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .level-selection button:hover {
+    background-color: #1C6EA4;
+  }
+
+  .level-info {
+    margin-top: 20px;
+    background-color: #D6ECFF;
+    border: 1px solid #A3D0FF;
+    border-radius: 10px;
+    padding: 15px;
+    max-width: 600px;
+    margin-inline: auto;
+    transition: 0.4s;
+  }
+
+  .alert {
+    color: #a80000;
+    font-weight: 600;
+  }
+
+  /* =======================
+    التذييل (Footer)
+  ======================= */
+  .footer {
+    background-color: #6584a3;
+    color: #fff;
+    padding: 40px 10%;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .footer-column {
+    flex: 1;
+    min-width: 250px;
+    margin: 10px;
+  }
+
+  .footer-column h3, .footer-column h4 {
+    border-bottom: 2px solid #fff;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  .footer-copy {
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 20px;
+  }
+
+  /* =======================
+    تجاوبية الصفحة
+  ======================= */
+  @media (max-width: 768px) {
+    .header-inner {
+      flex-direction: column;
+    }
+
+    .nav-bar ul {
+      flex-direction: column;
+    }
+
+    .hero-content h2 {
+      font-size: 32px;
+    }
+
+    .section {
+      padding: 60px 5%;
+    }
+  }
+
+  /* زر عرض المواد */
+  .btn-show {
+    background-color: #6584a3;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  /* زر تسجيل الدخول */
+  .btn-login {
+    background-color: #fff;
+    color: #6584a3;
+    border: 2px solid #6584a3;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background-color: #1E90FF;
+    color: #fff;
+  }

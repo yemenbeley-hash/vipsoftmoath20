@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية العلوم الإدارية – جامعة المهرة</title>
+    <link rel="stylesheet" href="C:\Users\P51\Desktop\Product\Asissent\Management.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="header-inner">
+            <img src="C:\Users\P51\Desktop\Product\Asissent\IMG\alma.png" alt="شعار جامعة المهرة" class="logo">
+            <div class="header-text">
+                <h1>جامعة المهرة</h1>
+                <p>كلية  العلوم الإدارية – جامعة المهرة</p>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#overview">نظرة عامة</a></li>
+                <li><a href="#plan">الخطة الدراسية</a></li>
+                <li><a href="#levels">اختيار المستوى</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر رئيسي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>كلية  العلوم الإدارية</h2>
+            <p>نعدّ قادة المستقبل في عالم الأعمال، عبر تعليم تطبيقي يدمج بين الفكر الإداري والممارسة المهنية.</p>
+            <a href="#overview" class="btn">ابدأ الآن</a>
+        </div>
+    </section>
+
+    <!-- نظرة عامة عن الكلية -->
+    <section id="overview" class="section overview">
+        <h2>نظرة عامة عن الكلية</h2>
+        <p>
+            تُعد كلية الإدارة التطبيقية بجامعة المهرة من الكليات الحديثة التي تهدف إلى إعداد كوادر مؤهلة تمتلك مهارات قيادية وإدارية 
+            قادرة على مواكبة سوق العمل المحلي والإقليمي. 
+            تجمع الكلية بين التعليم النظري والتطبيقي في مجالات الإدارة، والمحاسبة، وإدارة الأعمال، 
+            وريادة المشاريع الصغيرة، وإدارة الموارد البشرية.
+        </p>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section id="plan" class="section study-plan">
+        <h2>الخطة الدراسية</h2>
+        <div class="plan-cards">
+            <div class="card">
+                <h3>المستوى الأول</h3>
+                <p>مدخل إلى الإدارة – مبادئ المحاسبة – رياضيات الأعمال – مهارات الحاسوب – اللغة الإنجليزية للأعمال.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثاني</h3>
+                <p>السلوك التنظيمي – الاقتصاد الإداري – إدارة الموارد البشرية – مهارات الاتصال الإداري – مبادئ التسويق.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثالث</h3>
+                <p>إدارة الإنتاج والعمليات – الإدارة المالية – إدارة المشاريع – نظم المعلومات الإدارية – بحوث العمليات.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الرابع</h3>
+                <p>إدارة الجودة – إدارة الإستراتيجية – ريادة الأعمال – مشروع التخرج – التدريب الميداني.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- اختيار المستوى الدراسي -->
+    <section id="levels" class="section level-selection">
+        <h2>اختيار المستوى الدراسي</h2>
+        <p>اختر مستوى دراستك لعرض المواد الخاصة به:</p>
+
+        <div class="form-group">
+            <select id="levelSelect">
+                <option value=""> اختر المستوى </option>
+                <option value="1">المستوى الأول</option>
+                <option value="2">المستوى الثاني</option>
+                <option value="3">المستوى الثالث</option>
+                <option value="4">المستوى الرابع</option>
+            </select>
+
+            <button class="btn-show" onclick="showLevel()">عرض المواد</button>
+            <button class="btn-login" onclick="goToLogin()">تسجيل الدخول</button>
+        </div>
+
+        <div id="levelInfo" class="level-info"></div>
+    </section>
+
+    <script>
+        function showLevel() {
+            const level = document.getElementById("levelSelect").value;
+            const infoDiv = document.getElementById("levelInfo");
+            if (!level) {
+                infoDiv.innerHTML = "<p class='alert'>الرجاء اختيار مستوى أولاً.</p>";
+                return;
+            }
+
+            const texts = {
+                "1": "مواد المستوى الأول: مدخل إلى الإدارة، مبادئ المحاسبة، رياضيات الأعمال، مهارات الحاسوب، اللغة الإنجليزية للأعمال.",
+                "2": "مواد المستوى الثاني: السلوك التنظيمي، الاقتصاد الإداري، إدارة الموارد البشرية، مهارات الاتصال الإداري، مبادئ التسويق.",
+                "3": "مواد المستوى الثالث: إدارة الإنتاج والعمليات، الإدارة المالية، إدارة المشاريع، نظم المعلومات الإدارية، بحوث العمليات.",
+                "4": "مواد المستوى الرابع: إدارة الجودة، إدارة الإستراتيجية، ريادة الأعمال، مشروع التخرج، التدريب الميداني."
+            };
+            infoDiv.innerHTML = `<p>${texts[level]}</p>`;
+        }
+
+        function goToLogin() {
+            window.location.href = "Login.html";
+        }
+    </script>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>جامعة المهرة</h3>
+                <p>كلية العلوم الإدارية – جامعة المهرة</p>
+            </div>
+            <div class="footer-column">
+                <h4>تواصل معنا</h4>
+                <p>📧 <a href="https://mhru.edu.ye" style="color:white;">almahra.edu.ye</a></p>
+                <p>📞 +967-777020768</p>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 جميع الحقوق محفوظة – جامعة المهرة</p>
+    </footer>
+
+</body>
+</html>

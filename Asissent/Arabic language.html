@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية الآداب – جامعة المهرة</title>
+    <link rel="stylesheet" href="C:\Users\P51\Desktop\Product\Asissent\Arabic language.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="header-inner">
+            <img src="alma.png" alt="شعار جامعة المهرة" class="logo">
+            <div class="header-text">
+                <h1>جامعة المهرة</h1>
+                <p>كلية الآداب – جامعة المهرة</p>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#overview">نظرة عامة</a></li>
+                <li><a href="#plan">الخطة الدراسية</a></li>
+                <li><a href="#levels">اختيار المستوى</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر رئيسي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>كلية الآداب</h2>
+            <p>نحو فكرٍ مستنير وثقافةٍ متجددة تعزز الهوية وتبني الإنسان في ضوء قيم المجتمع والمعرفة.</p>
+            <a href="#overview" class="btn">ابدأ الآن</a>
+        </div>
+    </section>
+
+    <!-- نظرة عامة عن الكلية -->
+    <section id="overview" class="section overview">
+        <h2>نظرة عامة عن الكلية</h2>
+        <p>
+            تُعد كلية الآداب بجامعة المهرة من الكليات الرائدة التي تهدف إلى تنمية القدرات الفكرية والثقافية 
+            للطلبة في مجالات اللغة والأدب والتاريخ والجغرافيا والإعلام. 
+            تسعى الكلية إلى إعداد خريجين متميزين قادرين على خدمة المجتمع بوعيٍ علمي وإنساني، 
+            والمساهمة في تطوير البحث العلمي في ميادين العلوم الإنسانية والاجتماعية.
+        </p>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section id="plan" class="section study-plan">
+        <h2>الخطة الدراسية</h2>
+        <div class="plan-cards">
+            <div class="card">
+                <h3>المستوى الأول</h3>
+                <p>مدخل إلى الأدب العربي – النحو والصرف – اللغة الإنجليزية – مهارات الحاسوب – مهارات التواصل.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثاني</h3>
+                <p>البلاغة والنقد الأدبي – الأدب الجاهلي – مناهج البحث العلمي – الجغرافيا العامة – علم النفس العام.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثالث</h3>
+                <p>الأدب الحديث – النثر العربي – علم الاجتماع – الترجمة الأدبية – الجغرافيا الإقليمية.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الرابع</h3>
+                <p>مشروع التخرج – الأدب المقارن – مناهج النقد الحديث – قضايا معاصرة في الثقافة – دراسات يمنية.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- اختيار المستوى الدراسي -->
+    <section id="levels" class="section level-selection">
+        <h2>اختيار المستوى الدراسي</h2>
+        <p>اختر مستوى دراستك لعرض المواد الخاصة به:</p>
+
+        <div class="form-group">
+            <select id="levelSelect">
+                <option value=""> اختر المستوى </option>
+                <option value="1">المستوى الأول</option>
+                <option value="2">المستوى الثاني</option>
+                <option value="3">المستوى الثالث</option>
+                <option value="4">المستوى الرابع</option>
+            </select>
+
+            <button class="btn-show" onclick="showLevel()">عرض المواد</button>
+            <button class="btn-login" onclick="goToLogin()">تسجيل الدخول</button>
+        </div>
+
+        <div id="levelInfo" class="level-info"></div>
+    </section>
+
+    <script>
+        function showLevel() {
+            const level = document.getElementById("levelSelect").value;
+            const infoDiv = document.getElementById("levelInfo");
+            if (!level) {
+                infoDiv.innerHTML = "<p class='alert'>الرجاء اختيار مستوى أولاً.</p>";
+                return;
+            }
+
+            const texts = {
+                "1": "مواد المستوى الأول: مدخل إلى الأدب العربي، النحو والصرف، اللغة الإنجليزية، مهارات الحاسوب، مهارات التواصل.",
+                "2": "مواد المستوى الثاني: البلاغة والنقد الأدبي، الأدب الجاهلي، مناهج البحث العلمي، الجغرافيا العامة، علم النفس العام.",
+                "3": "مواد المستوى الثالث: الأدب الحديث، النثر العربي، علم الاجتماع، الترجمة الأدبية، الجغرافيا الإقليمية.",
+                "4": "مواد المستوى الرابع: مشروع التخرج، الأدب المقارن، مناهج النقد الحديث، قضايا معاصرة في الثقافة، دراسات يمنية."
+            };
+            infoDiv.innerHTML = `<p>${texts[level]}</p>`;
+        }
+
+        function goToLogin() {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>جامعة المهرة</h3>
+                <p>كلية الآداب – جامعة المهرة</p>
+            </div>
+            <div class="footer-column">
+                <h4>تواصل معنا</h4>
+                <p>📧 <a href="https://mhru.edu.ye" style="color:white;">almahra.edu.ye</a></p>
+                <p>📞 +967-777020768</p>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 جميع الحقوق محفوظة – جامعة المهرة</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية التربية – جامعة المهرة</title>
+    <link rel="stylesheet" href="C:\Users\P51\Desktop\Product\Asissent\Classroom teacher.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="header-inner">
+            <img src="C:\Users\P51\Desktop\Product\Asissent\IMG\alma.png" alt="شعار جامعة المهرة" class="logo">
+            <div class="header-text">
+                <h1>جامعة المهرة</h1>
+                <p>كلية التربية</p>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#overview">نظرة عامة</a></li>
+                <li><a href="#plan">الخطة الدراسية</a></li>
+                <li><a href="#levels">اختيار المستوى</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر رئيسي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>كلية التربية</h2>
+            <p>إعداد جيل متميز من المعلمين والباحثين لبناء مستقبل علمي مشرق في محافظة المهرة واليمن.</p>
+            <a href="#overview" class="btn">ابدأ الآن</a>
+        </div>
+    </section>
+
+    <!-- نظرة عامة عن الكلية -->
+    <section id="overview" class="section overview">
+        <h2>نظرة عامة عن الكلية</h2>
+        <p>
+            تُعد كلية التربية بجامعة المهرة من الكليات الرائدة التي تهدف إلى إعداد الكوادر التربوية المؤهلة في مجالات التعليم المختلفة.
+            تسعى الكلية إلى رفع مستوى التعليم العام من خلال إعداد معلمين يمتلكون الكفاءة العلمية والمهنية والأخلاقية، 
+            والإسهام في تطوير البحث التربوي وخدمة المجتمع المحلي.
+        </p>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section id="plan" class="section study-plan">
+        <h2>الخطة الدراسية</h2>
+        <div class="plan-cards">
+            <div class="card">
+                <h3>المستوى الأول</h3>
+                <p>مبادئ التربية - مهارات الاتصال - مدخل إلى علم النفس - اللغة العربية - اللغة الإنجليزية.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثاني</h3>
+                <p>طرق التدريس العامة - علم نفس النمو - التربية المقارنة - مهارات الحاسوب التربوي.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثالث</h3>
+                <p>إدارة الصف - القياس والتقويم - تصميم المناهج - الإشراف التربوي - تطبيقات تعليمية حديثة.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الرابع</h3>
+                <p>التربية العملية - البحث التربوي - أخلاقيات المهنة - مشروع التخرج.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- اختيار المستوى الدراسي -->
+    <section id="levels" class="section level-selection">
+        <h2>اختيار المستوى الدراسي</h2>
+        <p>اختر مستوى دراستك لعرض المواد والخطة الخاصة به:</p>
+
+        <div class="form-group">
+            <select id="levelSelect">
+                <option value=""> اختر المستوى </option>
+                <option value="1">المستوى الأول</option>
+                <option value="2">المستوى الثاني</option>
+                <option value="3">المستوى الثالث</option>
+                <option value="4">المستوى الرابع</option>
+            </select>
+
+            <!-- زر عرض المواد -->
+            <button class="btn-show" onclick="showLevel()">عرض المواد</button>
+
+            <!-- زر تسجيل الدخول -->
+            <button class="btn-login" onclick="goToLogin()">تسجيل الدخول</button>
+        </div>
+
+        <div id="levelInfo" class="level-info"></div>
+    </section>
+
+    <script>
+        function showLevel() {
+            const level = document.getElementById("levelSelect").value;
+            const infoDiv = document.getElementById("levelInfo");
+            if (!level) {
+                infoDiv.innerHTML = "<p class='alert'>الرجاء اختيار مستوى أولاً.</p>";
+                return;
+            }
+            const texts = {
+                "1": "مواد المستوى الأول: مبادئ التربية، مهارات الاتصال، مدخل إلى علم النفس، اللغة العربية، اللغة الإنجليزية.",
+                "2": "مواد المستوى الثاني: طرق التدريس العامة، علم نفس النمو، التربية المقارنة، مهارات الحاسوب التربوي.",
+                "3": "مواد المستوى الثالث: إدارة الصف، القياس والتقويم، تصميم المناهج، الإشراف التربوي.",
+                "4": "مواد المستوى الرابع: التربية العملية، البحث التربوي، مشروع التخرج، أخلاقيات المهنة."
+            };
+            infoDiv.innerHTML = `<p>${texts[level]}</p>`;
+        }
+
+        function goToLogin() {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>جامعة المهرة</h3>
+                <p>كلية التربية</p>
+            </div>
+            <div class="footer-column">
+                <h4>تواصل معنا</h4>
+                <p>📧 <a href="https://mhru.edu.ye">almahra</a></p>
+                <p>📞 +967-777020768</p>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 جميع الحقوق محفوظة – جامعة المهرة</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم تقنية المعلومات – جامعة المهرة</title>
+    <link rel="stylesheet" href="C:\Users\P51\Desktop\Product\Asissent\IT.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- رأس الصفحة -->
+    <header class="header">
+        <div class="header-inner">
+            <img src="alma.png" alt="شعار جامعة المهرة" class="logo">
+            <div class="header-text">
+                <h1>جامعة المهرة</h1>
+                <p>كلية الحاسبات وتقنية المعلومات – قسم تقنية المعلومات</p>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#overview">نظرة عامة</a></li>
+                <li><a href="#plan">الخطة الدراسية</a></li>
+                <li><a href="#levels">اختيار المستوى</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر رئيسي -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>قسم تقنية المعلومات</h2>
+            <p>بناء مستقبل رقمي مبتكر في محافظة المهرة – تأهيل احترافي وتمكين تقني.</p>
+            <a href="#overview" class="btn">ابدأ الآن</a>
+        </div>
+    </section>
+
+    <!-- نظرة عامة عن القسم -->
+    <section id="overview" class="section overview">
+        <h2>نظرة عامة عن القسم</h2>
+        <p>
+            يُعنى قسم تقنية المعلومات بتزويد الطلاب بالمعرفة والمهارات اللازمة في مجالات الشبكات، وأمن المعلومات، وقواعد البيانات، وتطوير البرمجيات.
+            يهدف إلى تخريج كوادر تقنية مؤهلة للمشاركة في التنمية الرقمية في محافظة المهرة واليمن عموماً، مع الإلتزام بأحدث المعايير العالمية والممارسات الاحترافية.
+        </p>
+    </section>
+
+    <!-- الخطة الدراسية -->
+    <section id="plan" class="section study-plan">
+        <h2>الخطة الدراسية</h2>
+        <div class="plan-cards">
+            <div class="card">
+                <h3>المستوى الأول</h3>
+                <p>مقدمة في البرمجة - مبادئ الشبكات - مهارات الحاسوب - الرياضيات - اللغة الإنجليزية التقنية.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثاني</h3>
+                <p>برمجة كائنية التوجه - نظم التشغيل - أساسيات قواعد البيانات - تحليل النظم.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الثالث</h3>
+                <p>شبكات الحاسب - أمن المعلومات - هندسة البرمجيات - تطوير تطبيقات الويب.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+            <div class="card">
+                <h3>المستوى الرابع</h3>
+                <p>مشروع التخرج - التدريب الميداني - مواضيع متقدمة في تقنية المعلومات.</p>
+                <button>عرض التفاصيل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- اختيار المستوى الدراسي -->
+    <section id="levels" class="section level-selection">
+    <h2>اختيار المستوى الدراسي</h2>
+    <p>اختر مستوى دراستك لعرض المواد والخطة الخاصة به:</p>
+
+    <div class="form-group">
+        <select id="levelSelect">
+            <option value=""> اختر المستوى </option>
+            <option value="1">المستوى الأول</option>
+            <option value="2">المستوى الثاني</option>
+            <option value="3">المستوى الثالث</option>
+            <option value="4">المستوى الرابع</option>
+        </select>
+
+        <!-- زر عرض المواد -->
+        <button class="btn-show" onclick="showLevel()">عرض المواد</button>
+
+        <!-- زر تسجيل الدخول -->
+        <button class="btn-login" onclick="goToLogin()">تسجيل الدخول</button>
+    </div>
+
+    <div id="levelInfo" class="level-info"></div>
+</section>
+
+<script>
+    function showLevel() {
+        const level = document.getElementById("levelSelect").value;
+        const infoDiv = document.getElementById("levelInfo");
+        if (!level) {
+            infoDiv.innerHTML = "<p class='alert'>الرجاء اختيار مستوى أولاً.</p>";
+            return;
+        }
+        const texts = {
+            "1": "مواد المستوى الأول: مهارات الحاسوب، الرياضيات، برمجة 1، اللغة الإنجليزية التقنية.",
+            "2": "مواد المستوى الثاني: نظم التشغيل، قواعد البيانات، برمجة 2، تحليل النظم.",
+            "3": "مواد المستوى الثالث: شبكات الحاسب، هندسة البرمجيات، تطوير تطبيقات الويب.",
+            "4": "مواد المستوى الرابع: مشروع التخرج، التدريب الميداني، مواضيع متقدمة."
+        };
+        infoDiv.innerHTML = `<p>${texts[level]}</p>`;
+    }
+
+    function goToLogin() {
+        // عند الضغط على زر تسجيل الدخول
+        window.location.href = "login.html"; 
+        // يمكنك لاحقًا استبدال login.html بصفحتك الفعلية
+    }
+</script>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="footer">
+        <div class="footer-inner">
+            <div class="footer-column">
+                <h3>جامعة المهرة</h3>
+                <p>كلية الحاسبات وتقنية المعلومات - قسم تقنية المعلومات</p>
+            </div>
+            <div class="footer-column">
+                <h4>تواصل معنا</h4>
+                <p>📧 <a href="https://mhru.edu.ye">almahra</a></p>
+                <p>📞 +967-777020768</p>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 جميع الحقوق محفوظة – جامعة المهرة</p>
+    </footer>
+
+    <script>
+        function showLevel() {
+            const level = document.getElementById("levelSelect").value;
+            const infoDiv = document.getElementById("levelInfo");
+            if (!level) {
+                infoDiv.innerHTML = "<p class='alert'>الرجاء اختيار مستوى أولاً.</p>";
+                return;
+            }
+            const texts = {
+                "1": "مواد المستوى الأول: مهارات الحاسوب، الرياضيات، برمجة 1، اللغة الإنجليزية التقنية.",
+                "2": "مواد المستوى الثاني: نظم التشغيل، قواعد البيانات، برمجة 2، تحليل النظم.",
+                "3": "مواد المستوى الثالث: شبكات الحاسب، هندسة البرمجيات، تطوير تطبيقات الويب.",
+                "4": "مواد المستوى الرابع: مشروع التخرج، التدريب الميداني، مواضيع متقدمة."
+            };
+            infoDiv.innerHTML = `<p>${texts[level]}</p>`;
+        }
+    </script>
+
+</body>
+</html>
